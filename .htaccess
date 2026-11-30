@@ -1,0 +1,20 @@
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Protect sensitive directories
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+    RewriteRule ^storage/logs/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+
+    # Clean extensionless URLs: /dashboard -> dashboard.php, /modules/orders/view -> modules/orders/view.php
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+</IfModule>
+
+<FilesMatch "\.(sql|log|ini|env|bak)$">
+    Require all denied
+</FilesMatch>
